@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Link Tamu Undangan Yulianti & Ilyas</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee}textarea{width:100%;height:140px;font-size:16px;padding:10px;box-sizing:border-box}button{padding:10px 14px;margin:6px 6px 6px 0;font-size:15px}.row{background:#222;border-radius:10px;padding:12px;margin:10px 0;word-break:break-all}a{color:#8ecbff}</style></head>
+<body><h2>Generator Link Tamu</h2><p>Tempel daftar nama tamu, 1 nama per baris.</p>
+<textarea id="names" placeholder="Budi dan Istri&#10;Keluarga Besar H. Ahmad&#10;Siti Aminah"></textarea>
+<button onclick="gen()">Buatkan Link</button><button onclick="copyAll()">Salin Semua Link</button>
+<div id="out"></div>
+<script>
+const base='https://yulianti-ilyas.vercel.app/?to=';
+let links=[];
+function enc(n){return encodeURIComponent(n.trim()).replace(/%20/g,'+')}
+function gen(){links=document.getElementById('names').value.split('\n').map(s=>s.trim()).filter(Boolean).map(n=>({n,url:base+enc(n)}));
+document.getElementById('out').innerHTML=links.map((x,i)=>`<div class="row"><b>${x.n}</b><br><a href="${x.url}" target="_blank">${x.url}</a><br><button onclick="navigator.clipboard.writeText(links[${i}].url)">Salin Link</button><button onclick="navigator.clipboard.writeText('Assalamualaikum, kami mengundang '+links[${i}].n+' untuk hadir di pernikahan Yulianti & Ilyas, Minggu 3 Januari 2027 di Kota Tasikmalaya. Undangan lengkapnya: '+links[${i}].url)">Salin Teks WhatsApp</button></div>`).join('')||'<p>Isi nama dulu.</p>'}
+function copyAll(){if(!links.length)gen();navigator.clipboard.writeText(links.map(x=>x.n+': '+x.url).join('\n'))}
+</script></body></html>
