@@ -16,7 +16,7 @@ function cp(t,btn){
   function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
 }
 function gen(){
-  links=document.getElementById('names').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).map(function(n){return {n:n,url:base+enc(n)};});
+  links=document.getElementById('names').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).map(function(n){return {n:n,url:base+enc(n)+'&v=3'};});
   var out=document.getElementById('out');out.innerHTML='';
   if(!links.length){out.innerHTML='<p>Isi nama dulu.</p>';return;}
   links.forEach(function(x){
